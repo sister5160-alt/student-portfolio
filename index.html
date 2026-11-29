@@ -412,7 +412,7 @@
       background-color: var(--sky-mid);
     }
 
-    /* 역량 및 자격증 섹션 */
+    /* 보유 역량 및 활용 도구 + 자격증 섹션 */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -487,7 +487,7 @@
       color: var(--text-sub);
     }
 
-    /* 진로 목표 섹션 */
+    /* 진로 희망 분야 목표 섹션 */
     .goals-wrapper {
       background-color: var(--surface-white);
       border: 1px solid var(--border-line);
@@ -1010,7 +1010,7 @@
 
       <div class="skills-grid">
         <div class="skill-box">
-          <h3>활용 도구 (콘텐츠 · 시각 기획)</h3>
+          <h3>활용 도구</h3>
           <ul class="skill-list">
             <li class="skill-pill">포토샵</li>
             <li class="skill-pill">캔바</li>
@@ -1020,7 +1020,7 @@
         </div>
 
         <div class="skill-box">
-          <h3>자격증 (데이터 · OA · 그래픽)</h3>
+          <h3>자격증</h3>
           <ul class="skill-list">
             <li class="skill-pill">ADSP</li>
             <li class="skill-pill">GTQ 1급</li>
@@ -1039,23 +1039,23 @@
         <div class="activity-item">
           <div class="activity-period">2026 상반기 (가상)</div>
           <div class="activity-content">
-            <h3>소비자 트렌드 · 브랜드 콘텐츠 서포터즈 활동</h3>
+            <h3>소비자 트렌드 · 브랜드 콘텐츠 서포터즈</h3>
             <p>
-              2030 타깃 라이프스타일 브랜드의 공식 대학생 서포터즈로 활동하며 월별 소비자 설문 리포트 기획과 캔바·캡컷 기반 숏폼 및 카드뉴스 콘텐츠 제작을 담당했습니다.
+              2030 타깃 라이프스타일 브랜드의 공식 대학생 서포터즈로 참여해 소비자 설문 리포트 기획과 캔바·캡컷 기반 숏폼 및 카드뉴스 콘텐츠 제작을 담당했습니다.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 진로 목표 섹션 -->
+    <!-- 진로 희망 분야 목표 섹션 -->
     <section id="goals">
-      <span class="section-label">Career Roadmap</span>
-      <h2 class="section-title">희망 진로를 위한 핵심 목표</h2>
+      <span class="section-label">Career Goals</span>
+      <h2 class="section-title">희망 진로를 위한 목표</h2>
 
       <div class="goals-wrapper">
         <p class="goals-intro">
-          소비자 데이터 분석과 브랜드 마케팅 직무 역량을 체계적으로 갖추기 위해 설정한 4가지 실행 목표입니다.
+          소비자 데이터 분석 및 브랜드 마케팅 직무로 나아가기 위해 설정한 핵심 실행 목표입니다.
         </p>
         <ul class="goals-grid">
           <li class="goal-card">
@@ -1123,7 +1123,7 @@
         <p id="modalOutcome"></p>
 
         <p class="modal-note">
-          * 본 상세 내용은 가톨릭대학교 공간디자인소비자학과 가상 학생 조세희의 시연용 소비자 프로젝트 데이터입니다.
+          - 본 상세 내용은 가톨릭대학교 공간디자인소비자학과 가상 학생 조세희의 시연용 소비자 프로젝트 데이터입니다.
         </p>
       </div>
     </div>
@@ -1316,6 +1316,7 @@
 
       function updateScrollTarget() {
         var scrollY = window.scrollY || window.pageYOffset || 0;
+        // 스크롤 0 ~ 400px 구간에서 위로 0 ~ -20px 이동
         var progress = clamp(scrollY / 400, 0, 1);
         targetScrollOffset = -20 * progress;
       }
