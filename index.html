@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>조세희 | 소비자 데이터 · 마케팅 포트폴리오 (가상 샘플)</title>
+  <title>조세희 | 소비자 데이터 · 콘텐츠 마케팅 포트폴리오 (가상 샘플)</title>
+  <meta name="description" content="가톨릭대학교 공간디자인소비자학과 조세희의 소비자 분석 및 콘텐츠·소셜 마케팅 포트폴리오(가상 샘플)입니다." />
+  <meta property="og:title" content="조세희 | 소비자 데이터 · 콘텐츠 마케팅 포트폴리오" />
+  <meta property="og:description" content="설문지 설계, 소비자 여정 지도, 심층 인터뷰, 타운워칭으로 소비자의 마음을 읽는 조세희의 포트폴리오입니다." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23256D8E'/%3E%3Ccircle cx='32' cy='28' r='12' fill='%23FAF8F3'/%3E%3Cpath d='M16 52c0-9 32-9 32 0' fill='%237CC6E4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -18,11 +25,17 @@
       --sky-dark: #256D8E;
       --sky-mid: #4398BD;
       --sky-soft: #E5F3F9;
+      --sky-highlight: #CBE8F5;
       --sky-border: #BCE0EF;
       --text-main: #1E2930;
       --text-sub: #4F606B;
       --border-line: #E0DACD;
-      --shadow-soft: 0 8px 24px rgba(37, 109, 142, 0.09);
+      --shadow-soft: 0 8px 24px rgba(37, 109, 142, 0.08);
+      --shadow-hover: 0 14px 30px rgba(37, 109, 142, 0.15);
+    }
+
+    html {
+      scroll-padding-top: 76px;
     }
 
     html, body {
@@ -31,7 +44,7 @@
     }
 
     body {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background-color: var(--bg-ivory);
       color: var(--text-main);
       line-height: 1.65;
@@ -65,7 +78,8 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: var(--bg-ivory);
+      background-color: rgba(250, 248, 243, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-line);
     }
 
@@ -87,12 +101,20 @@
       color: var(--sky-dark);
     }
 
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--sky-mid);
+      display: inline-block;
+    }
+
     .brand-tag {
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       background-color: var(--sky-soft);
       color: var(--sky-dark);
-      padding: 0.15rem 0.5rem;
+      padding: 0.15rem 0.55rem;
       border-radius: 999px;
       border: 1px solid var(--sky-border);
     }
@@ -110,6 +132,7 @@
       color: var(--text-main);
       padding: 0.35rem 0.2rem;
       border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
     .nav-links a:hover,
@@ -128,6 +151,14 @@
       font-size: 0.9rem;
     }
 
+    /* 히어로 도트 패턴 배경 래퍼 */
+    .hero-band {
+      background-color: var(--bg-ivory);
+      background-image: radial-gradient(rgba(67, 152, 189, 0.18) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      border-bottom: 1px solid var(--border-line);
+    }
+
     /* 공통 섹션 레이아웃 */
     main {
       max-width: 1120px;
@@ -136,7 +167,7 @@
     }
 
     section {
-      padding: 4.25rem 0;
+      padding: 4.5rem 0;
       border-bottom: 1px solid var(--border-line);
     }
 
@@ -144,25 +175,42 @@
       border-bottom: none;
     }
 
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
     .section-label {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.06em;
-      color: var(--sky-mid);
+      color: var(--sky-dark);
+      background-color: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
       text-transform: uppercase;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.6rem;
     }
 
     .section-title {
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       font-weight: 800;
       color: var(--sky-dark);
-      margin-bottom: 1.5rem;
       line-height: 1.3;
+      letter-spacing: -0.02em;
     }
 
     /* 히어로 / 자기소개 영역 */
+    #about {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+      border-bottom: none;
+    }
+
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -176,40 +224,52 @@
     }
 
     .hero-badge {
-      display: inline-block;
-      background-color: var(--sky-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--surface-white);
       color: var(--sky-dark);
       font-size: 0.85rem;
       font-weight: 700;
-      padding: 0.35rem 0.85rem;
+      padding: 0.38rem 0.9rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin-bottom: 1.05rem;
       border: 1px solid var(--sky-border);
+      box-shadow: 0 2px 8px rgba(37, 109, 142, 0.06);
     }
 
     .hero-title {
-      font-size: 2.35rem;
+      font-size: 2.4rem;
       font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.32;
+      margin-bottom: 1.15rem;
+      letter-spacing: -0.025em;
+    }
+
+    .highlight-mark {
       color: var(--sky-dark);
-      line-height: 1.28;
-      margin-bottom: 1.1rem;
-      letter-spacing: -0.02em;
+      background: linear-gradient(transparent 58%, var(--sky-highlight) 58%);
+      padding: 0 0.15rem;
+      border-radius: 2px;
     }
 
     .hero-desc {
       font-size: 1.03rem;
       color: var(--text-sub);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
     }
 
     .hero-meta-box {
-      background-color: var(--bg-ivory-alt);
+      background-color: var(--surface-white);
+      border: 1px solid var(--border-line);
       border-left: 4px solid var(--sky-dark);
-      padding: 0.9rem 1.1rem;
-      border-radius: 0 8px 8px 0;
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 10px 10px 0;
       font-size: 0.92rem;
       color: var(--text-main);
       margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-soft);
     }
 
     .hero-actions {
@@ -221,34 +281,40 @@
     .btn-primary {
       background-color: var(--sky-dark);
       color: var(--bg-ivory);
-      padding: 0.8rem 1.4rem;
-      border-radius: 8px;
+      padding: 0.82rem 1.45rem;
+      border-radius: 10px;
       font-weight: 700;
       font-size: 0.95rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0.4rem;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .btn-primary:hover {
       background-color: var(--sky-mid);
+      transform: translateY(-2px);
     }
 
     .btn-outline {
       background-color: var(--surface-white);
       color: var(--sky-dark);
       border: 1.5px solid var(--sky-dark);
-      padding: 0.8rem 1.4rem;
-      border-radius: 8px;
+      padding: 0.82rem 1.45rem;
+      border-radius: 10px;
       font-weight: 700;
       font-size: 0.95rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0.4rem;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .btn-outline:hover {
       background-color: var(--sky-soft);
+      transform: translateY(-2px);
     }
 
     /* 데이터 작업실 일러스트 및 모션 컨테이너 */
@@ -292,6 +358,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      transition: background-color 0.2s ease;
     }
 
     .motion-toggle-btn:hover {
@@ -327,22 +394,23 @@
       margin-top: 0.95rem;
       font-size: 0.88rem;
       color: var(--text-sub);
-      background-color: var(--bg-ivory-alt);
+      background-color: var(--surface-white);
       border: 1px solid var(--border-line);
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
       width: 100%;
       max-width: 440px;
       line-height: 1.55;
       position: relative;
       z-index: 2;
+      box-shadow: 0 4px 12px rgba(37, 109, 142, 0.05);
     }
 
     .scene-caption strong {
       color: var(--sky-dark);
     }
 
-    /* 프로젝트 카드 그리드 */
+    /* 프로젝트 카드 그리드 + 미니 시각 썸네일 */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -352,12 +420,40 @@
     .project-card {
       background-color: var(--surface-white);
       border: 1px solid var(--border-line);
-      border-radius: 14px;
-      padding: 1.6rem;
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow-soft);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--sky-mid);
+    }
+
+    .project-thumb {
+      width: 100%;
+      background-color: var(--sky-soft);
+      border-bottom: 1px solid var(--border-line);
+      padding: 0.85rem 1rem 0;
+    }
+
+    .project-thumb svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .project-card-body {
+      padding: 1.45rem 1.55rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
     }
 
     .project-tag {
@@ -368,7 +464,7 @@
       background-color: var(--sky-soft);
       padding: 0.25rem 0.65rem;
       border-radius: 6px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
 
     .project-title {
@@ -402,35 +498,62 @@
       width: 100%;
       background-color: var(--sky-dark);
       color: var(--bg-ivory);
-      padding: 0.7rem 1rem;
-      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      transition: background-color 0.2s ease;
     }
 
     .project-detail-btn:hover {
       background-color: var(--sky-mid);
     }
 
-    /* 보유 역량 및 활용 도구 + 자격증 섹션 */
+    /* 보유 역량 · 분석 역량 · 자격증 섹션 (3열) */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
 
     .skill-box {
       background-color: var(--bg-ivory-alt);
       border: 1px solid var(--border-line);
-      border-radius: 12px;
-      padding: 1.5rem;
+      border-radius: 14px;
+      padding: 1.55rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--sky-mid);
+      background-color: var(--surface-white);
+    }
+
+    .skill-box-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      color: var(--sky-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .skill-box h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--sky-dark);
-      margin-bottom: 0.85rem;
     }
 
     .skill-list {
@@ -448,6 +571,17 @@
       font-weight: 700;
       padding: 0.4rem 0.85rem;
       border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .skill-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--sky-mid);
     }
 
     /* 대외활동 기록 섹션 */
@@ -460,30 +594,44 @@
     .activity-item {
       background-color: var(--surface-white);
       border: 1px solid var(--border-line);
-      border-radius: 12px;
-      padding: 1.35rem 1.5rem;
+      border-radius: 14px;
+      padding: 1.45rem 1.6rem;
       display: grid;
-      grid-template-columns: 180px 1fr;
+      grid-template-columns: 185px 1fr;
       gap: 1rem;
       align-items: start;
       box-shadow: var(--shadow-soft);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .activity-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--sky-mid);
     }
 
     .activity-period {
-      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--sky-mid);
+      color: var(--sky-dark);
+      background-color: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      width: fit-content;
     }
 
     .activity-content h3 {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--sky-dark);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
     }
 
     .activity-content p {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--text-sub);
     }
 
@@ -492,14 +640,14 @@
       background-color: var(--surface-white);
       border: 1px solid var(--border-line);
       border-radius: 16px;
-      padding: 1.75rem;
+      padding: 1.85rem;
       box-shadow: var(--shadow-soft);
     }
 
     .goals-intro {
       font-size: 0.95rem;
       color: var(--text-sub);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
     }
 
     .goals-grid {
@@ -512,11 +660,26 @@
     .goal-card {
       background-color: var(--sky-soft);
       border: 1px solid var(--sky-border);
-      border-radius: 12px;
-      padding: 1.15rem 1rem;
+      border-radius: 14px;
+      padding: 1.25rem 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      justify-content: space-between;
+      gap: 0.65rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .goal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+      border-color: var(--sky-mid);
+    }
+
+    .goal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
     .goal-step {
@@ -526,23 +689,47 @@
       letter-spacing: 0.04em;
     }
 
+    .goal-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: var(--surface-white);
+      border: 1px solid var(--sky-border);
+      color: var(--sky-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .goal-name {
-      font-size: 1.02rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--sky-dark);
+      margin-top: 0.2rem;
+    }
+
+    .goal-detail {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      background-color: var(--surface-white);
+      border: 1px solid #D5E8F2;
+      border-radius: 8px;
+      padding: 0.42rem 0.65rem;
     }
 
     /* 연락처 섹션 */
     .contact-card {
-      background-color: var(--sky-dark);
+      background: linear-gradient(135deg, #256D8E 0%, #3487AD 100%);
       color: var(--bg-ivory);
-      border-radius: 16px;
-      padding: 2.25rem;
+      border-radius: 18px;
+      padding: 2.35rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
+      box-shadow: var(--shadow-soft);
     }
 
     .contact-info h2 {
@@ -553,7 +740,7 @@
 
     .contact-info p {
       font-size: 0.95rem;
-      color: #DCEEF6;
+      color: #E2F2F9;
     }
 
     .contact-actions {
@@ -565,9 +752,9 @@
 
     .email-chip {
       background-color: rgba(250, 248, 243, 0.16);
-      border: 1px solid rgba(250, 248, 243, 0.38);
-      padding: 0.7rem 1.1rem;
-      border-radius: 8px;
+      border: 1px solid rgba(250, 248, 243, 0.42);
+      padding: 0.72rem 1.15rem;
+      border-radius: 10px;
       font-weight: 700;
       font-size: 0.95rem;
       color: var(--bg-ivory);
@@ -576,10 +763,11 @@
     .copy-btn {
       background-color: var(--bg-ivory);
       color: var(--sky-dark);
-      padding: 0.75rem 1.2rem;
-      border-radius: 8px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
       font-weight: 800;
       font-size: 0.9rem;
+      transition: background-color 0.2s ease;
     }
 
     .copy-btn:hover {
@@ -637,7 +825,24 @@
       gap: 1rem;
       border-bottom: 1px solid var(--border-line);
       padding-bottom: 1rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-tool-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sky-dark);
+      background-color: var(--bg-ivory-alt);
+      border: 1px solid var(--border-line);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
     }
 
     .modal-close {
@@ -673,6 +878,21 @@
       border-top: 1px dashed var(--border-line);
       font-size: 0.8rem;
       color: var(--text-sub);
+    }
+
+    /* 시스템 동작 줄이기 설정 시 호버 이동 비활성화 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+      .project-card:hover,
+      .skill-box:hover,
+      .activity-item:hover,
+      .goal-card:hover,
+      .btn-primary:hover,
+      .btn-outline:hover {
+        transform: none !important;
+      }
     }
 
     /* 반응형 (태블릿 및 모바일) */
@@ -735,7 +955,7 @@
 
       .activity-item {
         grid-template-columns: 1fr;
-        gap: 0.35rem;
+        gap: 0.45rem;
       }
 
       .goals-grid {
@@ -757,6 +977,7 @@
   <header>
     <div class="nav-container">
       <a href="#about" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
         조세희 포트폴리오
         <span class="brand-tag">가상 샘플</span>
       </a>
@@ -774,19 +995,22 @@
     </div>
   </header>
 
-  <main>
-    <!-- 자기소개 섹션 -->
+  <!-- 자기소개 섹션 (도트 패턴 배경 밴드) -->
+  <div class="hero-band">
     <section id="about">
       <div class="hero-grid">
         <div class="hero-copy">
           <span class="hero-badge">가톨릭대학교 공간디자인소비자학과 · 가상 인물</span>
-          <h1 class="hero-title">데이터로 소비자의 마음을 읽고 브랜드 경험을 설계하는 조세희입니다.</h1>
+          <h1 class="hero-title">
+            데이터로 <span class="highlight-mark">소비자의 마음</span>을 읽고<br />
+            <span class="highlight-mark">콘텐츠로 소통</span>하는 조세희입니다.
+          </h1>
           <p class="hero-desc">
-            소비자의 구매 여정과 행동 데이터를 세밀하게 분석해, 브랜드와 고객이 만나는 접점에서 매력적인 경험을 제안합니다. 리서치 인사이트와 콘텐츠·시각화 도구를 결합해 실질적인 마케팅 솔루션을 탐구하는 학부생 포트폴리오입니다.
+            설문지 설계와 심층 인터뷰, 타운워칭으로 소비자의 행동 맥락을 세밀하게 포착하고, 브랜드와 고객이 공감할 수 있는 콘텐츠·소셜 마케팅 솔루션을 제안합니다. 리서치 인사이트와 시각 콘텐츠 제작 도구를 함께 다루는 학부생 포트폴리오입니다.
           </p>
           <div class="hero-meta-box">
             <strong>소속 및 구분:</strong> 가톨릭대학교 공간디자인소비자학과 (소비자 트랙 · 모든 이력 가상)<br />
-            <strong>관심 분야:</strong> 소비자 행동 분석, 브랜드 마케팅·CX 전략, 트렌드 리서치
+            <strong>희망 진로 분야:</strong> 콘텐츠 마케팅, 소셜 마케팅, 소비자 인사이트 리서치
           </div>
           <div class="hero-actions">
             <a href="#projects" class="btn-primary">소비자 프로젝트 3개 보기</a>
@@ -946,71 +1170,140 @@
         </div>
       </div>
     </section>
+  </div>
 
-    <!-- 프로젝트 3개 섹션 -->
+  <main>
+    <!-- 프로젝트 3개 섹션 (상단 인포그래픽 SVG 배너 포함) -->
     <section id="projects">
-      <span class="section-label">Consumer Projects (가상)</span>
-      <h2 class="section-title">주요 소비자 분석 프로젝트</h2>
+      <div class="section-header">
+        <span class="section-label">Consumer Projects (가상)</span>
+        <h2 class="section-title">주요 소비자 분석 프로젝트</h2>
+      </div>
 
       <div class="projects-grid">
         <!-- 프로젝트 1 -->
         <article class="project-card">
-          <div>
-            <span class="project-tag">가성비 · 충동구매 요인 분석</span>
-            <h3 class="project-title">다이소 소비자 분석 프로젝트 2025</h3>
-            <p class="project-summary">
-              2030 세대의 다이소 방문 목적과 목적 외 추가 구매(장바구니 확장)를 유발하는 핵심 요인을 설문과 구매 후기 데이터로 분석했습니다.
-            </p>
-            <ul class="project-metrics">
-              <li>• 분석 키워드: 소확행 소비, SNS 바이럴 품목, 매장 탐색 경로</li>
-              <li>• 가상 인사이트: 카테고리 인접 진열 및 SNS 추천 큐레이션 전략 도출</li>
-            </ul>
+          <div class="project-thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="10" width="296" height="90" rx="10" fill="#FFFEFA" stroke="#BCE0EF" />
+              <rect x="28" y="24" width="68" height="16" rx="4" fill="#E5F3F9" />
+              <rect x="28" y="48" width="96" height="10" rx="3" fill="#D5E8F2" />
+              <rect x="28" y="64" width="76" height="10" rx="3" fill="#EDE7DA" />
+              <rect x="165" y="58" width="18" height="28" rx="4" fill="#A2D9F0" />
+              <rect x="193" y="44" width="18" height="42" rx="4" fill="#63B8DC" />
+              <rect x="221" y="30" width="18" height="56" rx="4" fill="#256D8E" />
+              <rect x="249" y="38" width="18" height="48" rx="4" fill="#F2CF7E" />
+              <path d="M174 52 L202 38 L230 24 L258 32" fill="none" stroke="#256D8E" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
           </div>
-          <button type="button" class="project-detail-btn" data-project="0">상세 보기</button>
+          <div class="project-card-body">
+            <div>
+              <span class="project-tag">가성비 · 충동구매 요인 분석</span>
+              <h3 class="project-title">다이소 소비자 분석 프로젝트 2025</h3>
+              <p class="project-summary">
+                2030 세대의 다이소 방문 목적과 목적 외 추가 구매(장바구니 확장)를 유발하는 핵심 요인을 설문지 설계와 타운워칭으로 분석했습니다.
+              </p>
+              <ul class="project-metrics">
+                <li>• 분석 키워드: 소확행 소비, SNS 바이럴 품목, 매장 탐색 경로</li>
+                <li>• 가상 인사이트: 카테고리 인접 진열 및 SNS 추천 큐레이션 전략 도출</li>
+              </ul>
+            </div>
+            <button type="button" class="project-detail-btn" data-project="0">상세 보기</button>
+          </div>
         </article>
 
         <!-- 프로젝트 2 -->
         <article class="project-card">
-          <div>
-            <span class="project-tag">브랜드 충성도 · 러닝 트렌드</span>
-            <h3 class="project-title">나이키 소비자 프로젝트 2025</h3>
-            <p class="project-summary">
-              러닝 크루 문화 확산에 따른 20대 소비자의 스포츠웨어 선택 기준과 나이키 앱·커뮤니티 멤버십 경험을 심층 조사한 프로젝트입니다.
-            </p>
-            <ul class="project-metrics">
-              <li>• 분석 키워드: 러닝 코어, 멤버십 리텐션, 퍼포먼스·라이프스타일</li>
-              <li>• 가상 인사이트: 초보 러너 온보딩 챌린지 및 제품 추천 UX 개선안</li>
-            </ul>
+          <div class="project-thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="10" width="296" height="90" rx="10" fill="#FFFEFA" stroke="#BCE0EF" />
+              <circle cx="66" cy="55" r="26" fill="#E5F3F9" stroke="#4398BD" stroke-width="2.5" />
+              <path d="M54 57 L63 65 L80 46" fill="none" stroke="#256D8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="112" y="28" width="176" height="14" rx="7" fill="#E5F3F9" />
+              <rect x="112" y="28" width="132" height="14" rx="7" fill="#4398BD" />
+              <rect x="112" y="50" width="176" height="14" rx="7" fill="#F2EEE4" />
+              <rect x="112" y="50" width="152" height="14" rx="7" fill="#256D8E" />
+              <rect x="112" y="72" width="110" height="10" rx="5" fill="#BCE0EF" />
+            </svg>
           </div>
-          <button type="button" class="project-detail-btn" data-project="1">상세 보기</button>
+          <div class="project-card-body">
+            <div>
+              <span class="project-tag">브랜드 충성도 · 러닝 트렌드</span>
+              <h3 class="project-title">나이키 소비자 프로젝트 2025</h3>
+              <p class="project-summary">
+                러닝 크루 문화 확산에 따른 20대 소비자의 스포츠웨어 선택 기준과 나이키 앱·커뮤니티 멤버십 경험을 심층 인터뷰로 조사한 프로젝트입니다.
+              </p>
+              <ul class="project-metrics">
+                <li>• 분석 키워드: 러닝 코어, 멤버십 리텐션, 퍼포먼스·라이프스타일</li>
+                <li>• 가상 인사이트: 초보 러너 온보딩 챌린지 및 소셜 콘텐츠 캠페인 제안</li>
+              </ul>
+            </div>
+            <button type="button" class="project-detail-btn" data-project="1">상세 보기</button>
+          </div>
         </article>
 
         <!-- 프로젝트 3 -->
         <article class="project-card">
-          <div>
-            <span class="project-tag">버티컬 커머스 · Z세대 뷰티</span>
-            <h3 class="project-title">무신사 뷰티 소비자 분석 프로젝트 2026</h3>
-            <p class="project-summary">
-              패션 플랫폼에서 뷰티 카테고리로 확장 유입되는 Z세대 소비자의 탐색 패턴과 인디 뷰티 브랜드 구매 전환 요인을 규명했습니다.
-            </p>
-            <ul class="project-metrics">
-              <li>• 분석 키워드: 패션-뷰티 크로스 쇼핑, 숏폼 리뷰, 탐색 피로도</li>
-              <li>• 가상 인사이트: 퍼스널 무드 기반 룩북-뷰티 번들 큐레이션 제안</li>
-            </ul>
+          <div class="project-thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="10" width="296" height="90" rx="10" fill="#FFFEFA" stroke="#BCE0EF" />
+              <rect x="30" y="24" width="66" height="62" rx="8" fill="#E5F3F9" />
+              <rect x="108" y="24" width="66" height="62" rx="8" fill="#F2EEE4" />
+              <rect x="186" y="24" width="104" height="28" rx="6" fill="#256D8E" />
+              <rect x="186" y="58" width="104" height="28" rx="6" fill="#E5F3F9" />
+              <path d="M88 55 L116 55" stroke="#256D8E" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="63" cy="55" r="11" fill="#4398BD" />
+              <circle cx="141" cy="55" r="11" fill="#E08B6B" />
+            </svg>
           </div>
-          <button type="button" class="project-detail-btn" data-project="2">상세 보기</button>
+          <div class="project-card-body">
+            <div>
+              <span class="project-tag">버티컬 커머스 · Z세대 뷰티</span>
+              <h3 class="project-title">무신사 뷰티 소비자 분석 프로젝트 2026</h3>
+              <p class="project-summary">
+                패션 플랫폼에서 뷰티 카테고리로 확장 유입되는 Z세대 소비자의 탐색 패턴을 소비자 여정 지도로 시각화하고 구매 전환 요인을 규명했습니다.
+              </p>
+              <ul class="project-metrics">
+                <li>• 분석 키워드: 패션-뷰티 크로스 쇼핑, 숏폼 리뷰, 탐색 피로도</li>
+                <li>• 가상 인사이트: 퍼스널 무드 기반 룩북-뷰티 번들 큐레이션 제안</li>
+              </ul>
+            </div>
+            <button type="button" class="project-detail-btn" data-project="2">상세 보기</button>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- 보유 역량 및 활용 도구 + 자격증 섹션 -->
+    <!-- 소비자 분석 역량 · 활용 도구 · 자격증 섹션 -->
     <section id="skills">
-      <span class="section-label">Tools &amp; Certifications</span>
-      <h2 class="section-title">보유 역량 및 활용 도구</h2>
+      <div class="section-header">
+        <span class="section-label">Competencies, Tools &amp; Certifications</span>
+        <h2 class="section-title">보유 역량 및 활용 도구</h2>
+      </div>
 
       <div class="skills-grid">
         <div class="skill-box">
-          <h3>활용 도구</h3>
+          <div class="skill-box-header">
+            <span class="skill-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <h3>소비자 리서치 · 분석 역량</h3>
+          </div>
+          <ul class="skill-list">
+            <li class="skill-pill">설문지 설계</li>
+            <li class="skill-pill">소비자 여정 지도</li>
+            <li class="skill-pill">심층 인터뷰</li>
+            <li class="skill-pill">타운워칭</li>
+          </ul>
+        </div>
+
+        <div class="skill-box">
+          <div class="skill-box-header">
+            <span class="skill-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </span>
+            <h3>활용 도구</h3>
+          </div>
           <ul class="skill-list">
             <li class="skill-pill">포토샵</li>
             <li class="skill-pill">캔바</li>
@@ -1020,7 +1313,12 @@
         </div>
 
         <div class="skill-box">
-          <h3>자격증</h3>
+          <div class="skill-box-header">
+            <span class="skill-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            </span>
+            <h3>자격증</h3>
+          </div>
           <ul class="skill-list">
             <li class="skill-pill">ADSP</li>
             <li class="skill-pill">GTQ 1급</li>
@@ -1032,8 +1330,10 @@
 
     <!-- 대외활동 기록 섹션 -->
     <section id="activities">
-      <span class="section-label">External Activities (가상)</span>
-      <h2 class="section-title">대외활동 기록</h2>
+      <div class="section-header">
+        <span class="section-label">External Activities (가상)</span>
+        <h2 class="section-title">대외활동 기록</h2>
+      </div>
 
       <div class="activity-list">
         <div class="activity-item">
@@ -1050,29 +1350,66 @@
 
     <!-- 진로 희망 분야 목표 섹션 -->
     <section id="goals">
-      <span class="section-label">Career Goals</span>
-      <h2 class="section-title">희망 진로를 위한 목표</h2>
+      <div class="section-header">
+        <span class="section-label">Career Goals</span>
+        <h2 class="section-title">희망 진로를 위한 목표</h2>
+      </div>
 
       <div class="goals-wrapper">
         <p class="goals-intro">
-          소비자 데이터 분석 및 브랜드 마케팅 직무로 나아가기 위해 설정한 핵심 실행 목표입니다.
+          콘텐츠 마케팅 및 소셜 마케팅 직무 역량을 체계적으로 갖추기 위해 설정한 4가지 핵심 실행 목표입니다.
         </p>
         <ul class="goals-grid">
           <li class="goal-card">
-            <span class="goal-step">GOAL 01</span>
-            <span class="goal-name">영어 공부</span>
+            <div>
+              <div class="goal-top">
+                <span class="goal-step">GOAL 01</span>
+                <span class="goal-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+              </div>
+              <div class="goal-name">영어 공부</div>
+            </div>
+            <span class="goal-detail">오픽(OPIc) IH 이상 달성</span>
           </li>
+
           <li class="goal-card">
-            <span class="goal-step">GOAL 02</span>
-            <span class="goal-name">공모전 수상</span>
+            <div>
+              <div class="goal-top">
+                <span class="goal-step">GOAL 02</span>
+                <span class="goal-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                </span>
+              </div>
+              <div class="goal-name">공모전 수상</div>
+            </div>
+            <span class="goal-detail">마케팅 공모전 출품</span>
           </li>
+
           <li class="goal-card">
-            <span class="goal-step">GOAL 03</span>
-            <span class="goal-name">서포터즈 활동</span>
+            <div>
+              <div class="goal-top">
+                <span class="goal-step">GOAL 03</span>
+                <span class="goal-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+              </div>
+              <div class="goal-name">서포터즈 활동</div>
+            </div>
+            <span class="goal-detail">브랜드 콘텐츠·트렌드 실무 경험</span>
           </li>
+
           <li class="goal-card">
-            <span class="goal-step">GOAL 04</span>
-            <span class="goal-name">관련 업계 인턴</span>
+            <div>
+              <div class="goal-top">
+                <span class="goal-step">GOAL 04</span>
+                <span class="goal-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </span>
+              </div>
+              <div class="goal-name">관련 업계 인턴</div>
+            </div>
+            <span class="goal-detail">콘텐츠 · 소셜 마케팅 부서 희망</span>
           </li>
         </ul>
       </div>
@@ -1083,7 +1420,7 @@
       <div class="contact-card">
         <div class="contact-info">
           <h2>함께 이야기 나누고 싶으시다면 연락해 주세요.</h2>
-          <p>소비자 리서치, 브랜드 마케팅 협업 및 포트폴리오 관련 문의를 환영합니다. (가상 연락처 안내)</p>
+          <p>소비자 리서치, 콘텐츠·소셜 마케팅 협업 및 포트폴리오 관련 문의를 환영합니다. (가상 연락처 안내)</p>
         </div>
         <div class="contact-actions">
           <a href="mailto:sh@example.com" class="email-chip" id="emailAddress">sh@example.com</a>
@@ -1109,6 +1446,7 @@
         </div>
         <button type="button" class="modal-close" id="closeModalBtn">닫기 ✕</button>
       </div>
+      <div class="modal-tools" id="modalTools"></div>
       <div class="modal-body">
         <h4>1. 분석 배경</h4>
         <p id="modalBackground"></p>
@@ -1131,60 +1469,89 @@
 
   <script>
     (function () {
-      // 1. 모바일 메뉴 토글
+      // 1. 모바일 메뉴 토글 및 스크롤 위치 기반 메뉴 자동 활성화(ScrollSpy)
       var menuToggle = document.getElementById("menuToggle");
       var navMenu = document.getElementById("navMenu");
       var navLinks = document.querySelectorAll(".nav-link");
+      var sections = document.querySelectorAll("section[id]");
 
       menuToggle.addEventListener("click", function () {
         var isOpen = navMenu.classList.toggle("open");
         menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       });
 
+      function setActiveNavById(id) {
+        navLinks.forEach(function (item) {
+          if (item.getAttribute("href") === "#" + id) {
+            item.classList.add("active");
+          } else {
+            item.classList.remove("active");
+          }
+        });
+      }
+
       navLinks.forEach(function (link) {
         link.addEventListener("click", function () {
-          navLinks.forEach(function (item) {
-            item.classList.remove("active");
-          });
-          link.classList.add("active");
+          var targetId = link.getAttribute("href").replace("#", "");
+          setActiveNavById(targetId);
           navMenu.classList.remove("open");
           menuToggle.setAttribute("aria-expanded", "false");
         });
       });
+
+      function updateActiveNavOnScroll() {
+        var scrollPos = (window.scrollY || window.pageYOffset || 0) + 140;
+        var currentId = sections[0] ? sections[0].id : "about";
+
+        sections.forEach(function (sec) {
+          if (scrollPos >= sec.offsetTop) {
+            currentId = sec.id;
+          }
+        });
+
+        if (window.innerHeight + (window.scrollY || window.pageYOffset || 0) >= document.body.offsetHeight - 20) {
+          currentId = sections[sections.length - 1].id;
+        }
+
+        setActiveNavById(currentId);
+      }
 
       // 2. 소비자 프로젝트 상세 데이터 및 모달 제어
       var projectDetails = [
         {
           category: "가성비 · 충동구매 요인 분석 (가상)",
           title: "다이소 소비자 분석 프로젝트 2025",
+          tools: ["설문지 설계", "타운워칭", "미리캔버스", "캔바"],
           background: "생필품 구매 목적을 넘어 SNS 추천템을 찾아 매장을 탐색하는 2030 소비자가 증가함에 따라, 계획 구매와 비계획(충동) 구매가 일어나는 결정적 접점을 파악하고자 진행했습니다.",
-          insight: "2030 이용자 150명 설문 및 구매 영수증 패턴 분석 결과, 응답자의 74%가 1~3천 원대 저관여 가격대에서 심리적 구매 장벽이 낮아지며 숏폼 리뷰에서 본 연관 상품을 함께 담는 경향을 보였습니다.",
+          insight: "2030 이용자 설문조사 및 매장 내 타운워칭 관찰 결과, 응답자의 74%가 1~3천 원대 저관여 가격대에서 심리적 구매 장벽이 낮아지며 숏폼 리뷰에서 본 연관 상품을 함께 담는 경향을 보였습니다.",
           solutions: [
             "SNS 인기 키워드('자취 꿀템', '정리 수납') 기반 테마형 미니 큐레이션 매대 구성",
             "주력 생필품 코너 인접 구역에 소용량 보완재를 배치해 장바구니 단가 자연 상승 유도",
-            "미리캔버스·캔바를 활용한 직관적 한 줄 사용 후기 POP 디자인 제안"
+            "미리캔버스·캔바를 활용한 직관적 한 줄 사용 후기 POP 및 카드뉴스 콘텐츠 제안"
           ],
-          outcome: "초저가 균일가 채널에서 가격 외에 '발견의 재미'가 핵심 구매 동인임을 데이터로 확인하고, 소비자 행동 기반 상품 연계 전략을 도출했습니다."
+          outcome: "초저가 균일가 채널에서 가격 외에 '발견의 재미'가 핵심 구매 동인임을 데이터로 확인하고, 소비자 행동 기반 상품 연계 및 콘텐츠 전략을 도출했습니다."
         },
         {
           category: "브랜드 충성도 · 러닝 트렌드 (가상)",
           title: "나이키 소비자 프로젝트 2025",
+          tools: ["심층 인터뷰", "설문지 설계", "캡컷", "포토샵"],
           background: "20대 사이에서 러닝이 일상적 취미와 소셜 활동으로 자리 잡으면서, 러닝 입문자가 나이키 브랜드를 선택하고 장기 팬덤으로 전환되는 여정을 분석하고자 기획했습니다.",
-          insight: "러닝 크루 참여자 및 나이키 런 클럽(NRC) 앱 사용자 인터뷰 결과, 입문자들은 단순 스펙 비교보다 '기록 인증 경험'과 '체형·주력별 러닝화 매칭 가이드'에서 높은 브랜드 신뢰를 느꼈습니다.",
+          insight: "러닝 크루 참여자 및 나이키 런 클럽(NRC) 앱 사용자 심층 인터뷰 결과, 입문자들은 단순 스펙 비교보다 '기록 인증 경험'과 '체형·주력별 러닝화 매칭 가이드'에서 높은 브랜드 신뢰를 느꼈습니다.",
           solutions: [
-            "러닝 입문 주차별 목표와 연동되는 개인화 러닝화·기어 추천 콘텐츠 기획",
+            "러닝 입문 주차별 목표와 연동되는 개인화 러닝화·기어 추천 소셜 콘텐츠 기획",
             "오프라인 러닝 크루 세션과 앱 내 배지 리워드를 연결한 참여형 커뮤니티 캠페인 설계",
             "캡컷을 활용한 15초 러닝 루틴 및 착화감 비교 숏폼 프로모션 시안 제작"
           ],
-          outcome: "기능적 제품력을 넘어 디지털 커뮤니티 경험이 스포츠 브랜드 충성도를 강화하는 핵심 기제임을 체계적으로 분석했습니다."
+          outcome: "기능적 제품력을 넘어 디지털 커뮤니티와 소셜 콘텐츠 경험이 스포츠 브랜드 충성도를 강화하는 핵심 기제임을 체계적으로 분석했습니다."
         },
         {
           category: "버티컬 커머스 · Z세대 뷰티 (가상)",
           title: "무신사 뷰티 소비자 분석 프로젝트 2026",
+          tools: ["소비자 여정 지도", "설문지 설계", "캔바", "ADSP 역량"],
           background: "기존 패션 쇼핑을 위해 무신사를 이용하던 Z세대 소비자가 뷰티 카테고리까지 구매 영역을 넓히는 과정에서 겪는 탐색 니즈와 이탈 요인을 파악하기 위해 진행했습니다.",
-          insight: "Z세대 사용자 110명 조사 결과, 65%가 '착용한 패션 스타일과 어울리는 메이크업 무드'를 한 번에 참고하길 원했으나 기존 성분·제형 위주 상세페이지에서는 직관적 매칭이 어렵다는 응답이 높았습니다.",
+          insight: "Z세대 사용자 대상 설문과 소비자 여정 지도(CJM) 분석 결과, 65%가 '착용한 패션 스타일과 어울리는 메이크업 무드'를 한 번에 참고하길 원했으나 기존 성분·제형 위주 상세페이지에서는 직관적 매칭이 어렵다는 응답이 높았습니다.",
           solutions: [
-            "스트릿·미니멀 등 패션 스타일 태그와 연동된 '무드별 뷰티 룩북' 큐레이션 제안",
+            "스트릿·미니멀 등 패션 스타일 태그와 연동된 '무드별 뷰티 룩북' 콘텐츠 큐레이션 제안",
             "신진 인디 뷰티 브랜드의 발색·질감을 빠르게 비교하는 숏폼 스와치 카드 도입",
             "패션 장바구니 품목에 맞춘 미니 사이즈 뷰티 체험 키트 크로스 프로모션 기획"
           ],
@@ -1198,6 +1565,7 @@
 
       var modalCategory = document.getElementById("modalCategory");
       var modalTitle = document.getElementById("modalTitle");
+      var modalTools = document.getElementById("modalTools");
       var modalBackground = document.getElementById("modalBackground");
       var modalInsight = document.getElementById("modalInsight");
       var modalSolutions = document.getElementById("modalSolutions");
@@ -1213,6 +1581,14 @@
         modalInsight.textContent = data.insight;
         modalOutcome.textContent = data.outcome;
 
+        modalTools.innerHTML = "";
+        data.tools.forEach(function (tool) {
+          var badge = document.createElement("span");
+          badge.className = "modal-tool-badge";
+          badge.textContent = "#" + tool;
+          modalTools.appendChild(badge);
+        });
+
         modalSolutions.innerHTML = "";
         data.solutions.forEach(function (text) {
           var li = document.createElement("li");
@@ -1221,11 +1597,13 @@
         });
 
         modal.classList.add("open");
+        document.body.style.overflow = "hidden";
         closeModalBtn.focus();
       }
 
       function closeProjectModal() {
         modal.classList.remove("open");
+        document.body.style.overflow = "";
       }
 
       detailBtns.forEach(function (btn) {
@@ -1396,8 +1774,11 @@
         targetMouseY = 0;
       }, { passive: true });
 
-      // 스크롤 추적
-      window.addEventListener("scroll", updateScrollTarget, { passive: true });
+      // 스크롤 추적 (모션 및 메뉴 활성화 동시 갱신)
+      window.addEventListener("scroll", function () {
+        updateScrollTarget();
+        updateActiveNavOnScroll();
+      }, { passive: true });
 
       // 움직임 멈춤/재생 버튼
       motionToggleBtn.addEventListener("click", function () {
@@ -1440,6 +1821,7 @@
 
       // 초기 상태 실행
       updateScrollTarget();
+      updateActiveNavOnScroll();
       updateToggleUI();
       if (isUserPaused) {
         resetTransform();
